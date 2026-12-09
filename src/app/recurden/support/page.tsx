@@ -1,4 +1,4 @@
-import { DocumentPage, DocumentSection } from "@/components/portfolio/document-page";
+import { DocumentPage, DocumentSection } from "@/components/site/document-page";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -53,7 +53,7 @@ const questions = [
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://muideenlawal.com/recurden/support" },
-  title: "Recurden Support | Muideen Lawal",
+  title: "Recurden Support",
   description:
     "Support information for Recurden, a private on-device subscription renewal planner.",
 };

@@ -1,41 +1,24 @@
 @import "tailwindcss";
 
+/* Dark is the default theme; `light:` applies when <html data-theme="light">. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@theme {
-  --color-paper: #f8f8f2;
-  --color-ink: #25342b;
-  --color-subtle: #666d62;
-  --color-line: #dcded3;
-  --color-room-work: #dce9af;
-  --color-room-work-ink: #2e462e;
-  --color-room-research: #cbdcf2;
-  --color-room-research-ink: #2c415c;
-  --color-room-apps: #f2bea1;
-  --color-room-apps-ink: #623d2d;
-}
-
 @layer base {
-  html {
-    color-scheme: light;
-    scroll-behavior: smooth;
-    scroll-padding-top: 24px;
+  :focus-visible {
+    @apply rounded-md outline-2 outline-offset-3 outline-current;
   }
-  html, body {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
-  }
-  :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-  ::selection {
-    background-color: var(--color-ink);
-    color: var(--color-paper);
-  }
-  summary::-webkit-details-marker { display: none; }
+
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { transition: none !important; animation: none !important; }
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
   }
 }

@@ -1,63 +1,28 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { entries } from "@/content/entries";
 
 const HOST = "https://muideenlawal.com";
 
+const appPages = [
+  "/recurden/privacy",
+  "/recurden/support",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    return [
-        {
-            url: HOST,
-            lastModified: new Date(),
-            changeFrequency: 'yearly',
-            priority: 1,
-        },
-        {
-            url: `${HOST}/about`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: `${HOST}/undr/privacy`,
-            lastModified: new Date(),
-            changeFrequency: 'yearly',
-            priority: 0.4,
-        },
-        {
-            url: `${HOST}/undr/support`,
-            lastModified: new Date(),
-            changeFrequency: 'yearly',
-            priority: 0.4,
-        },
-        {
-            url: `${HOST}/tallid/privacy`,
-            lastModified: new Date(),
-            changeFrequency: 'yearly',
-            priority: 0.4,
-        },
-        {
-            url: `${HOST}/recurden/privacy`,
-            lastModified: new Date(),
-            changeFrequency: 'yearly',
-            priority: 0.4,
-        },
-        {
-            url: `${HOST}/recurden/support`,
-            lastModified: new Date(),
-            changeFrequency: 'yearly',
-            priority: 0.4,
-        },
-        /* {
-            url: `${HOST}/blog`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.5,
-        },
-        {
-            url: `${HOST}/links`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.5,
-        }, */
-    ]
+  const lastModified = new Date();
+  return [
+    { url: HOST, lastModified, changeFrequency: "monthly", priority: 1 },
+    ...entries.map((entry) => ({
+      url: `${HOST}/${entry.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...appPages.map((path) => ({
+      url: `${HOST}${path}`,
+      lastModified,
+      changeFrequency: "yearly" as const,
+      priority: 0.4,
+    })),
+  ];
 }

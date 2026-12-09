@@ -1,52 +1,32 @@
-> The old version of my website has been moved to a [different repository](https://github.com/mdauthentic/dev-folio). You can find it [here](https://github.com/mdauthentic/dev-folio).
+> The old version of my website has been moved to a [different repository](https://github.com/mdauthentic/dev-folio).
 
-This is my portfolio website written with [Next.js](https://nextjs.org/).
-
-It took a lot of time for me to push this out. The struggle to build a perfect portfolio website continues 😊, at least I have a starting point now.
-
-<!-- This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app). -->
+This is my personal website, built with [Next.js](https://nextjs.org/) and [Tailwind CSS](https://tailwindcss.com/). It is a single-column page with notes on my work and interests, a light/dark theme toggle, and privacy and support pages for my apps.
 
 ## Cloning
 
-Feel free to clone, modify and use this template as you wish but kindly remove all my personal information.
+Feel free to clone, modify and use this as you wish, but kindly remove all my personal information.
 
-The lighthouse report is shown below.
-
-<img src="public/img/lighthouse-report.png" alt="DB2ERD">
-
-## Getting Started
-
-This project uses [Funnel Sans](https://fonts.google.com/specimen/Funnel+Sans) available through [`next/font`](https://nextjs.org/docs/basic-features/font-optimization).
-
-First, run the development server:
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the site. `npm run build` creates a production build and `npm run lint` runs ESLint.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-<!-- This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font. -->
+| Path                        | What it is                                                     |
+| --------------------------- | -------------------------------------------------------------- |
+| `src/app/page.tsx`          | Home page: bio, Interests, Work, Notes and Relevant Experience |
+| `src/app/[entry]/page.tsx`  | Note pages such as `/c12`, `/reading` and `/notes`             |
+| `src/content/entries.tsx`   | Text for every note page, and the note link lists              |
+| `src/components/profile.ts` | Name, tagline, social links and experience                     |
+| `src/components/site/`      | Header, footer, theme toggle, prose styles and shared classes  |
+| `src/app/recurden/`         | Recurden privacy and support pages                             |
+| `src/app/globals.css`       | Tailwind setup, fonts and the `light:` theme variant           |
 
-## Learn More
+## Styling
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Styling uses Tailwind's built-in tokens (mostly the `stone` palette). The only custom colours are the C12 and Opensee brand colours on the home page hover tiles. Dark is the default theme; `light:` classes apply when `<html data-theme="light">` is set by the theme toggle. Fonts are [Geist and Geist Mono](https://vercel.com/font), loaded through `next/font`, and icons come from [lucide-react](https://lucide.dev/).

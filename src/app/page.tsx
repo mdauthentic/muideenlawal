@@ -1,206 +1,228 @@
-import { ArrowDown } from "lucide-react";
+import type { ReactNode } from "react";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  BookOpen,
+  Code,
+  Database,
+  Leaf,
+  Network,
+  type LucideIcon,
+} from "lucide-react";
 import { profile } from "@/components/profile";
-import { selectedProjects } from "@/components/selected-projects";
-import { PortfolioAbout } from "@/components/portfolio/about";
-import { RoomCard } from "@/components/portfolio/room-card";
-import { ExternalLink, Eyebrow } from "@/components/portfolio/ui";
+import { ExternalLink } from "@/components/site/chrome";
+import { dim, pill, quiet } from "@/components/site/styles";
+import { featuredNotes, NoteLinks } from "@/content/entries";
+
+type Row = {
+  href: string;
+  title: string;
+  sub: string;
+  icon: ReactNode;
+  /** Icon tile colours on hover/focus. Full class names so Tailwind can see them. */
+  hover: string;
+};
+
+const interests: Row[] = [
+  {
+    href: "/tools",
+    title: "Tools & Tech",
+    sub: "Rust, Python, Scala, Swift, SQL.",
+    icon: (
+      <RowIcon icon={Code} />
+    ),
+    hover:
+      "group-hover:bg-white group-hover:text-neutral-950 group-focus-visible:bg-white group-focus-visible:text-neutral-950",
+  },
+  {
+    href: "/reading",
+    title: "Reading",
+    sub: "Books & papers on my desk.",
+    icon: (
+      <RowIcon icon={BookOpen} />
+    ),
+    hover:
+      "group-hover:bg-orange-200 group-hover:text-orange-950 group-focus-visible:bg-orange-200 group-focus-visible:text-orange-950",
+  },
+  {
+    href: "/systems",
+    title: "Systems & Theory",
+    sub: "Databases, queues & quantum.",
+    icon: (
+      <RowIcon icon={Network} />
+    ),
+    hover:
+      "group-hover:bg-blue-200 group-hover:text-blue-950 group-focus-visible:bg-blue-200 group-focus-visible:text-blue-950",
+  },
+  {
+    href: "/tinkering",
+    title: "Tinkering",
+    sub: "Small native apps for iOS & Mac.",
+    icon: (
+      <RowIcon icon={Leaf} />
+    ),
+    hover:
+      "group-hover:bg-lime-200 group-hover:text-green-950 group-focus-visible:bg-lime-200 group-focus-visible:text-green-950",
+  },
+];
+
+const work: Row[] = [
+  {
+    href: "/c12",
+    title: "Quantum Control & DAQ",
+    sub: "Control stack, acquisition engine & HPC–QPU.",
+    icon: (
+      <span className="font-mono text-xs font-semibold tracking-tight">C12</span>
+    ),
+    hover:
+      // C12 brand gold
+      "group-hover:bg-[#b1953f] group-hover:text-neutral-950 group-focus-visible:bg-[#b1953f] group-focus-visible:text-neutral-950",
+  },
+  {
+    href: "/opensee",
+    title: "Risk Query Engine",
+    sub: "Risk data & analytics for tier-1 banks.",
+    icon: (
+      <RowIcon icon={Database} />
+    ),
+    hover:
+      // Opensee brand blue
+      "group-hover:bg-[#0047ff] group-hover:text-white group-focus-visible:bg-[#0047ff] group-focus-visible:text-white",
+  },
+  {
+    href: "/thesis",
+    title: "Recursive Query Cost",
+    sub: "PhD research at Inria / UGA.",
+    icon: <span className="font-serif text-base italic">μR</span>,
+    hover:
+      "group-hover:bg-stone-200 group-hover:text-stone-900 group-focus-visible:bg-stone-200 group-focus-visible:text-stone-900",
+  },
+];
 
 export default function Home() {
   return (
-    <main id="main" className="flex-1">
-      <section
-        aria-labelledby="intro-title"
-        className="mx-auto max-w-450 px-6 pt-9 pb-12 sm:px-[4.7vw] lg:pt-16 lg:pb-16"
-      >
-        <div className="flex items-center justify-between gap-5">
-          <Eyebrow>{profile.name} / Software engineer</Eyebrow>
-          <span className="hidden text-xs text-subtle sm:block uppercase font-mono">
-            {profile.location}
-          </span>
-        </div>
-        <div className="mt-7 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <h1
-            id="intro-title"
-            className="m-0 text-[clamp(42px,6.2vw,96px)] leading-[1.04] font-normal tracking-[-.065em]"
-          >
-            Software, research,
-            <br />
-            and things I make<span className="text-[#839449]">.</span>
-          </h1>
-          <div className="shrink-0 pb-2">
-            <p className="max-w-xs text-sm leading-7">
-              I&apos;m Muideen, a polyglot software engineer with a passion for
-              technology and tinkering.
-            </p>
-            <a
-              href="#rooms"
-              className="mt-6 inline-flex items-center gap-8 text-xs underline-offset-4 hover:underline"
-            >
-              Take a look around
-              <ArrowDown
-                aria-hidden="true"
-                className="size-5"
-                strokeWidth={1.5}
-              />
-            </a>
-          </div>
-        </div>
-      </section>
-      <section
-        id="rooms"
-        aria-label="Work, research, and personal projects"
-        className="mx-auto grid max-w-450 items-stretch md:grid-cols-3"
-      >
-        <RoomCard
-          tone="work"
-          label="01 / Professionally"
-          title="Building."
-          description={
-            <>
-              Measurement software.
-              <br />
-              For quantum computers.
-            </>
-          }
-          context="Measurement software at C12"
-          disclosure="About my work"
-          evidence={
-            <>
-              <Eyebrow>Current role</Eyebrow>
-              <strong className="text-[53px] leading-none font-normal tracking-tight">
-                C12
-              </strong>
-              <p className="text-sm leading-relaxed">
-                {profile.role}
-                <br />
-                Measurement Software
-              </p>
-              <small className="text-[10px]">Since May 2025 · Paris</small>
-            </>
-          }
-        >
-          <h3 className="text-2xl font-normal tracking-tight">
-            Behind the experiment.
-          </h3>
-          <p>
-            I lead the Measurement Software team at C12, building the framework
-            and tools that support quantum measurement and experiments.
-          </p>
-          <p>
-            Working closely with R&D, I help turn the needs of researchers into
-            useful, scalable software.
-          </p>
-          <ExternalLink href={profile.company} className="text-xs">
-            Explore C12
+    <main className="flex flex-col gap-14 sm:gap-18">
+      <div className="flex max-w-150 flex-col gap-4">
+        <p>
+          Hey, I’m Muideen — a software engineer in Paris who enjoys building
+          close to hard systems, from quantum control stacks, data acquisition
+          engines, and HPC–QPU integration to high-throughput query engines.
+        </p>
+        <p>
+          At C12, I lead the Measurement Software team delivering the quantum
+          control stack, the data acquisition engine powering it, and HPC–QPU
+          integration headed for deployment in an HPC centre. Before that, I
+          built a query engine at Opensee powering risk data management and
+          analytics for tier-1 banks and investment firms, following a PhD in
+          Computer Science. Outside work, I make quiet native apps for iPhone
+          and Mac.
+        </p>
+        <p>
+          Find me on{" "}
+          <ExternalLink href={profile.github} className={quiet}>
+            GitHub
           </ExternalLink>
-        </RoomCard>
-        <RoomCard
-          tone="research"
-          label="02 / Intellectually"
-          title="Thinking."
-          description={
-            <>
-              Recursive queries.
-              <br />
-              Understanding what they cost.
-            </>
-          }
-          context="Research, databases & systems"
-          disclosure="About my research"
-          evidence={
-            <>
-              <Eyebrow>PhD thesis / 2021</Eyebrow>
-              <p className="font-serif text-[24px] leading-tight tracking-tight lg:text-[27px]">
-                On Cost Estimation
-                <br />
-                for the Recursive
-                <br />
-                <em>Relational Algebra</em>
-              </p>
-              <small className="text-[10px]">{profile.university}</small>
-            </>
-          }
-        >
-          <h3 className="text-2xl font-normal tracking-tight">
-            Database research.
-          </h3>
-          <p>
-            I received my PhD in Computer Science from {profile.university} in
-            2021.
-          </p>
-          <p>
-            My thesis, <cite>{profile.thesis}</cite>, was supervised by{" "}
-            {profile.supervisors}.
-          </p>
-        </RoomCard>
-        <RoomCard
-          tone="apps"
-          label="03 / Just because"
-          title="Making."
-          description={
-            <>
-              Apps for iPhone and Mac.
-              <br />
-              Built around everyday friction.
-            </>
-          }
-          context={selectedProjects.map((project) => project.name).join(" · ")}
-          disclosure="About the apps"
-          evidence={
-            <>
-              <Eyebrow>On my workbench</Eyebrow>
-              {selectedProjects.map((project) => (
-                <div
-                  key={project.id}
-                  className="flex items-baseline justify-between gap-3 border-b border-current/20 py-1.5"
-                >
-                  <strong className="text-xl font-normal tracking-tight">
-                    {project.name}
-                  </strong>
-                  <small className="font-mono text-[10px]">
-                    {project.platform.split(" / ")[0]}
-                  </small>
-                </div>
-              ))}
-            </>
-          }
-        >
-          <h3 className="text-2xl font-normal tracking-tight">
-            From an idea to an app.
-          </h3>
-          <p>
-            Recurden helps people make subscription renewal decisions. Aftermark
-            is about finding notes the way you remember them. Leaf keeps
-            Markdown references alongside your work.
-          </p>
-          <p>
-            Recurden is pending App Store release. Aftermark and Leaf are in
-            development.
-          </p>
-          <ul className="space-y-6 pt-2">
-            {selectedProjects.map((project) => (
-              <li key={project.id} className="border-t border-current/20 pt-4">
-                <h4 className="text-lg font-medium">{project.name}</h4>
-                <p className="mt-2">{project.description}</p>
-                <p className="mt-2 text-xs opacity-80">
-                  {project.status} · {project.platform}
-                </p>
-                {project.image && (
-                  <ExternalLink
-                    href={project.image}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 text-xs"
-                  >
-                    View {project.name} screenshot
-                  </ExternalLink>
-                )}
-              </li>
-            ))}
-          </ul>
-        </RoomCard>
-      </section>
-      <PortfolioAbout />
+          ,{" "}
+          <ExternalLink href={profile.linkedin} className={quiet}>
+            LinkedIn
+          </ExternalLink>
+          , or see what we’re building at{" "}
+          <ExternalLink href={profile.company} className={quiet}>
+            C12
+          </ExternalLink>
+          .
+        </p>
+      </div>
+
+      <div className="grid items-start gap-14 md:grid-cols-2">
+        <Section id="interests" title="Interests">
+          <Rows rows={interests} />
+        </Section>
+        <Section id="work" title="Work">
+          <Rows rows={work} />
+        </Section>
+      </div>
+
+      <Section id="notes" title="Notes">
+        <NoteLinks notes={featuredNotes}>
+          <Link href="/notes" className={`mt-1 ${quiet} ${pill}`}>
+            See All Notes
+          </Link>
+        </NoteLinks>
+      </Section>
+
+      <Section id="experience" title="Relevant Experience">
+        <div className="flex flex-col gap-4 text-xs">
+          {profile.experience.map((job) => (
+            <div
+              key={job.org}
+              title={job.detail}
+              className="flex items-baseline gap-2.5 whitespace-nowrap"
+            >
+              <span className="font-medium">{job.org}</span>
+              <span className={`min-w-0 truncate ${dim}`}>{job.role}</span>
+              <span
+                aria-hidden="true"
+                className="min-w-4 flex-1 border-b border-dotted border-stone-700 light:border-stone-300"
+              />
+              <span className={`tabular-nums ${dim}`}>{job.years}</span>
+            </div>
+          ))}
+          <ExternalLink
+            href={profile.linkedin}
+            className={`mt-1 self-start ${quiet} ${pill}`}
+          >
+            See More on LinkedIn
+          </ExternalLink>
+        </div>
+      </Section>
     </main>
   );
+}
+
+function Section({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={`${id}-h`} className="flex flex-col gap-6">
+      <h2 id={`${id}-h`} className="font-medium">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function Rows({ rows }: { rows: Row[] }) {
+  return (
+    <div className="flex flex-col gap-5">
+      {rows.map((row) => (
+        <Link key={row.href} href={row.href} className="group flex items-center gap-4">
+          <span
+            aria-hidden="true"
+            className={`flex size-12 shrink-0 items-center justify-center rounded-2xl border border-stone-700/70 text-stone-200 transition-colors duration-500 group-hover:border-transparent group-focus-visible:border-transparent light:border-stone-300/75 light:text-stone-800 ${row.hover}`}
+          >
+            {row.icon}
+          </span>
+          <span>
+            <span className="mb-1.5 flex items-center gap-1 leading-none font-medium">
+              {row.title}
+              <ArrowUpRight aria-hidden="true" strokeWidth={1.5} className="size-3.5 opacity-50" />
+            </span>
+            <span className={`block text-xs leading-snug ${dim}`}>{row.sub}</span>
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function RowIcon({ icon: Icon }: { icon: LucideIcon }) {
+  return <Icon aria-hidden="true" strokeWidth={1.8} className="size-5" />;
 }

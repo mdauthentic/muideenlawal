@@ -1,4 +1,4 @@
-import { DocumentPage, DocumentSection, PolicySections } from "@/components/portfolio/document-page";
+import { DocumentPage, DocumentSection, PolicySections } from "@/components/site/document-page";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -94,7 +94,7 @@ const sections: readonly Section[] = [
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://muideenlawal.com/recurden/privacy" },
-  title: "Recurden Privacy Policy | Muideen Lawal",
+  title: "Recurden Privacy Policy",
   description:
     "Privacy policy for Recurden, a private on-device subscription renewal planner.",
 };
