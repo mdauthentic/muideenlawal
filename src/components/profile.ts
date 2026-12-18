@@ -9,9 +9,16 @@ export const profile = {
   experience: [
     {
       org: "C12",
+      role: "Staff Software Engineer & Team Lead",
+      years: "2026 — Now",
+      detail: "Staff Software Engineer & Team Lead, C12 (December 2026 — present)",
+    },
+    {
+      org: "C12",
       role: "Lead Software Engineer",
-      years: "2025 — Now",
-      detail: "Lead Software Engineer · Measurement Software, C12 (May 2025 — present)",
+      years: "2025 — 2026",
+      detail:
+        "Lead Software Engineer · Measurement Software, C12 (May 2025 — December 2026)",
     },
     {
       org: "Opensee",

@@ -7,7 +7,7 @@ import { SiteFooter, SiteHeader } from "@/components/site/chrome";
 export const metadata: Metadata = {
   title: { default: "Muideen Lawal", template: "%s — Muideen Lawal" },
   description:
-    "Muideen Lawal — software engineer in Paris building quantum control stacks, data acquisition engines, HPC–QPU integration and query engines.",
+    "Muideen Lawal — Staff Software Engineer and team lead in Paris, building C12’s quantum software stack from HPC to QPU.",
 };
 
 const geist = Geist({

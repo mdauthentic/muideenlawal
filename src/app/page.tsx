@@ -69,8 +69,8 @@ const interests: Row[] = [
 const work: Row[] = [
   {
     href: "/c12",
-    title: "Quantum Control & DAQ",
-    sub: "Control stack, acquisition engine & HPC–QPU.",
+    title: "Quantum Software Stack",
+    sub: "HPC to QPU: orchestration, control & DAQ.",
     icon: (
       <span className="font-mono text-xs font-semibold tracking-tight">C12</span>
     ),
@@ -109,9 +109,10 @@ export default function Home() {
           engines, and HPC–QPU integration to high-throughput query engines.
         </p>
         <p>
-          At C12, I lead the Measurement Software team delivering the quantum
-          control stack, the data acquisition engine powering it, and HPC–QPU
-          integration headed for deployment in an HPC centre. Before that, I
+          At C12, I’m a Staff Software Engineer and Team Lead, leading the team
+          building our quantum software stack from HPC to QPU: workflow
+          orchestration, compilation, control, data acquisition, and data
+          storage and streaming. Before that, I
           built a query engine at Opensee powering risk data management and
           analytics for tier-1 banks and investment firms, following a PhD in
           Computer Science. Outside work, I make quiet native apps for iPhone
@@ -155,7 +156,7 @@ export default function Home() {
         <div className="flex flex-col gap-4 text-xs">
           {profile.experience.map((job) => (
             <div
-              key={job.org}
+              key={job.detail}
               title={job.detail}
               className="flex items-baseline gap-2.5 whitespace-nowrap"
             >

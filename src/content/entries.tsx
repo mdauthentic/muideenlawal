@@ -17,7 +17,7 @@ export type Entry = {
 export const featuredNotes = [
   {
     slug: "c12",
-    label: "Quantum Control, Data Acquisition & HPC–QPU Integration",
+    label: "Building C12’s Quantum Software Stack, from HPC to QPU",
   },
   { slug: "opensee", label: "Building a Risk Query Engine for Tier-1 Banks" },
   {
@@ -66,25 +66,29 @@ export const entries: readonly Entry[] = [
   {
     slug: "c12",
     crumb: "Work",
-    title: "Quantum Control, Data Acquisition & HPC–QPU Integration",
+    title: "Building C12’s Quantum Software Stack, from HPC to QPU",
     body: (
       <>
         <P>
-          Since May 2025, I lead the Measurement Software team at C12 in Paris —
-          delivering the quantum control stack, the data acquisition engine
-          powering it, and the HPC–QPU integration planned for deployment inside
-          an HPC centre.
+          I’m a Staff Software Engineer and Team Lead at C12 in Paris, leading
+          the team building C12&apos;s quantum software stack, from HPC to QPU:
+          workflow orchestration, compilation, control, data acquisition, and
+          data storage and streaming.
         </P>
         <H2>From Lab Experiments to HPC Deployment</H2>
         <P>
           Moving quantum hardware beyond isolated lab benches means treating
-          control, high-throughput signal acquisition, and classical–quantum
-          orchestration as first-class distributed systems problems.
+          orchestration, compilation, control, high-throughput acquisition, and
+          data streaming as first-class distributed systems problems.
         </P>
         <List>
           <Item>
-            Leading the team delivering C12&apos;s quantum control stack and
-            underlying data acquisition engine alongside R&amp;D physicists.
+            Setting technical direction across the stack, from HPC workflow
+            orchestration and compilation down to control and data acquisition
+            on the QPU.
+          </Item>
+          <Item>
+            Hiring and managing the team, working alongside R&amp;D physicists.
           </Item>
           <Item>
             Architecting HPC–QPU integration so quantum processors plug cleanly
@@ -162,8 +166,7 @@ export const entries: readonly Entry[] = [
           Reasoning about what recursive queries cost taught me how to think
           clearly about systems under constraints — a lens that carried straight
           into building a risk analytics query engine at Opensee and now leading
-          the team delivering C12&apos;s quantum control stack, data acquisition
-          engine, and HPC–QPU integration.
+          the team building C12&apos;s quantum software stack, from HPC to QPU.
         </P>
         <List>
           <Item>
